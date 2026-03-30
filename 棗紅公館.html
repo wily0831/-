@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>棗紅公館_公館紅棗品牌｜在地農產傳播平台</title>
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 GSAP 動畫庫 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#930b26',
+                        secondary1: '#e3e9dd',
+                        secondary2: '#c1e481',
+                        dark: '#1a1a1a'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'soft': '2.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; scroll-behavior: smooth; background-color: #fafafa; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+        .soft-card { @apply bg-white rounded-soft shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-xl; }
+        .btn-primary { @apply bg-primary text-white px-8 py-3 rounded-full font-medium transition-all hover:scale-105 active:scale-95 shadow-lg; }
+        .btn-outline { @apply border-2 border-primary text-primary px-8 py-3 rounded-full font-medium transition-all hover:bg-primary hover:text-white; }
+        
+        /* 隱藏捲軸但保持功能 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #930b26; border-radius: 10px; }
+
+        /* 動畫畫布樣式 */
+        #story-canvas { background-color: #e3e9dd; overflow: hidden; }
+
+        /* 圖片失效時的樣式 */
+        .img-fallback {
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 導航列 -->
+    <nav class="fixed w-full z-50 px-6 py-4 flex justify-between items-center backdrop-blur-md bg-white/70 border-b border-gray-100">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-serif italic text-xl">棗</div>
+            <span class="text-xl font-bold tracking-tighter text-primary">棗紅公館</span>
+        </div>
+        <div class="hidden md:flex gap-8 font-medium">
+            <a href="#story" class="hover:text-primary transition-colors">品牌故事</a>
+            <a href="#products" class="hover:text-primary transition-colors">精選產品</a>
+            <a href="#trust" class="hover:text-primary transition-colors">產地透明</a>
+        </div>
+        <a href="#footer" class="btn-primary py-2 px-6 text-sm">聯絡我們</a>
+    </nav>
+
+    <!-- 首屏區塊 (Hero) -->
+    <section class="h-screen flex items-center justify-center text-center text-white hero-gradient relative">
+        <div class="max-w-4xl px-6">
+            <h1 class="font-serif text-5xl md:text-7xl mb-6 leading-tight">
+                紅棗，不只是紅棗
+            </h1>
+            <p class="text-xl md:text-2xl font-light mb-10 opacity-90 tracking-widest">
+                承載土地、生命與故事，價值超越價格
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#story-animation" class="btn-primary">認識公館</a>
+                <a href="#products" class="btn-outline border-white text-white hover:bg-white hover:text-primary">產品瀏覽</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <!-- SVG 動畫區塊 -->
+    <section id="story-animation" class="py-20 bg-secondary1">
+        <div class="container mx-auto px-6 text-center mb-12">
+            <h2 class="text-3xl font-bold text-primary mb-4">每一顆紅棗的奇幻旅程</h2>
+            <p class="text-gray-600">捲動滑鼠，探索紅棗背後的無限價值</p>
+        </div>
+        
+        <div id="story-canvas" class="relative w-full max-w-5xl mx-auto h-[600px] rounded-soft shadow-inner flex items-center justify-center">
+            <svg id="animation-svg" viewBox="0 0 800 600" class="w-full h-full">
+                <defs>
+                    <radialGradient id="dateGradient">
+                        <stop offset="10%" stop-color="#930b26" />
+                        <stop offset="90%" stop-color="#6e081c" />
+                    </radialGradient>
+                </defs>
+                <g id="scene-container">
+                    <g id="land-lines" class="opacity-0">
+                        <path d="M100,300 Q200,250 400,300 T700,300" fill="none" stroke="#c1e481" stroke-width="2" stroke-dasharray="5,5" />
+                        <path d="M50,350 Q250,300 450,350 T750,350" fill="none" stroke="#c1e481" stroke-width="1.5" />
+                    </g>
+                    <g id="life-elements" class="opacity-0">
+                        <circle cx="200" cy="200" r="40" fill="#fef3c7" opacity="0.6" />
+                        <circle id="bee" cx="600" cy="250" r="5" fill="#facc15" />
+                    </g>
+                    <g id="farmer-silhouette" class="opacity-0">
+                        <path d="M350,500 L370,450 Q400,430 430,450 L450,500" fill="#930b26" opacity="0.3" />
+                    </g>
+                    <circle id="main-date" cx="400" cy="300" r="40" fill="url(#dateGradient)" />
+                </g>
+                <text id="final-slogan" x="400" y="315" text-anchor="middle" class="opacity-0 font-serif font-bold" style="font-size: 36px; fill: #930b26;">
+                    一顆紅棗，無限價值
+                </text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 品牌使命故事 -->
+    <section id="story" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1590779033100-9f60705a2f3b?q=80&w=800" 
+                         alt="農田景象" 
+                         class="rounded-soft shadow-2xl w-full h-[500px] object-cover"
+                         onerror="this.parentElement.innerHTML='<div class=\'w-full h-[500px] rounded-soft img-fallback\'>[ 土地意象圖 ]</div>'">
+                </div>
+                <div class="md:w-1/2">
+                    <h4 class="text-primary font-bold tracking-widest mb-2 uppercase">Our Mission</h4>
+                    <h2 class="text-4xl font-serif mb-6 text-dark italic">守護公館的金色歲月</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        苗栗公館是台灣紅棗的故鄉。我們相信，紅棗不僅是滋補品，更是連結農人、土地與消費者的橋樑。每一顆棗紅公館的紅棗，都經過自然日曬，保留最純粹的人情味。
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="border-l-4 border-secondary2 pl-4">
+                            <p class="font-bold text-2xl text-dark">100%</p>
+                            <p class="text-sm text-gray-500">公館在地原產</p>
+                        </div>
+                        <div class="border-l-4 border-secondary2 pl-4">
+                            <p class="font-bold text-2xl text-dark">0%</p>
+                            <p class="text-sm text-gray-500">添加化學物質</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精選產品展示 -->
+    <section id="products" class="py-24 bg-secondary1">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif italic mb-4">精選紅棗好物</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- 產品 1: 乾紅棗 -->
+                <div class="soft-card overflow-hidden group">
+                    <div class="h-64 overflow-hidden relative bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1601614919532-68393521d8b2?q=80&w=800" 
+                             alt="日曬紅棗" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="hidden w-full h-full img-fallback absolute inset-0">[ 日曬乾紅棗 ]</div>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-full uppercase">限量供應</span>
+                        <h3 class="text-xl font-bold mt-4 mb-2">特級日曬乾紅棗</h3>
+                        <p class="text-gray-500 text-sm mb-6">嚴選特大級果實，純日光乾燥，肉厚皮薄。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">$450</span>
+                            <button class="w-10 h-10 bg-secondary2 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 產品 2: 飲品 -->
+                <div class="soft-card overflow-hidden group">
+                    <div class="h-64 overflow-hidden relative bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?q=80&w=800" 
+                             alt="紅棗飲品" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="hidden w-full h-full img-fallback absolute inset-0">[ 紅棗沁涼飲 ]</div>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-xs font-bold text-secondary2 bg-secondary2/10 px-3 py-1 rounded-full uppercase">人氣首選</span>
+                        <h3 class="text-xl font-bold mt-4 mb-2">紅棗沁涼氣泡飲</h3>
+                        <p class="text-gray-500 text-sm mb-6">低卡清爽，融合公館紅棗蜜香，夏日最佳夥伴。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">$180</span>
+                            <button class="w-10 h-10 bg-secondary2 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 產品 3: 補給飲 -->
+                <div class="soft-card overflow-hidden group">
+                    <div class="h-64 overflow-hidden relative bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?q=80&w=800" 
+                             alt="萃取精華" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="hidden w-full h-full img-fallback absolute inset-0">[ 紅棗萃取精華 ]</div>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-xs font-bold text-blue-500 bg-blue-50 px-3 py-1 rounded-full uppercase">科研萃取</span>
+                        <h3 class="text-xl font-bold mt-4 mb-2">極致紅棗補給飲</h3>
+                        <p class="text-gray-500 text-sm mb-6">高濃度萃取，忙碌上班族的日常元氣補給。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">$1,200</span>
+                            <button class="w-10 h-10 bg-secondary2 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用戶信任感區塊 -->
+    <section id="trust" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/3 text-center md:text-left">
+                    <h2 class="text-4xl font-serif italic mb-6">深受主廚與<br>家庭主婦的喜愛</h2>
+                    <p class="text-gray-500 mb-8">我們堅持從產地直送到餐桌，讓每一口紅棗都是安心的味道。</p>
+                </div>
+                <div class="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-8 bg-secondary1 rounded-soft italic text-gray-700">
+                        "棗紅公館的紅棗是我煮養生湯的首選，果核小、甜度極高，甚至直接當零食吃都很棒！"
+                        <p class="mt-4 font-bold not-italic text-primary">— 台北 林小姐</p>
+                    </div>
+                    <div class="p-8 bg-secondary1 rounded-soft italic text-gray-700">
+                        "去參觀過產地，農民對土地的熱愛讓人感動。這種透明度讓我很放心給小孩吃。"
+                        <p class="mt-4 font-bold not-italic text-primary">— 台中 王先生</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 (Footer) -->
+    <footer id="footer" class="bg-dark text-white pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-serif italic text-xl">棗</div>
+                        <span class="text-2xl font-bold tracking-tighter">棗紅公館</span>
+                    </div>
+                    <p class="text-gray-400 max-w-sm mb-8 leading-loose">
+                        我們致力於振興公館在地農業，將傳統智慧與現代科學結合。
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold mb-6">快速連結</h5>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">品牌故事</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">產品目錄</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold mb-6">聯絡資訊</h5>
+                    <p class="text-gray-400 text-sm">苗栗縣公館鄉館中村1鄰1號<br>(037) 225-211</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                <p>© 2024 棗紅公館_公館紅棗品牌. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('load', function() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 核心呼吸動畫
+            gsap.to("#main-date", {
+                r: 55,
+                duration: 2,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            // 滾動動畫
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#story-animation",
+                    start: "top center",
+                    end: "bottom center",
+                    scrub: 1
+                }
+            });
+
+            tl.to("#land-lines", { opacity: 1, duration: 1 })
+              .to("#life-elements", { opacity: 1, duration: 1 })
+              .to("#bee", { x: -200, y: 50, duration: 2 })
+              .to("#farmer-silhouette", { opacity: 1, duration: 1 })
+              .to("#main-date, #land-lines, #life-elements, #farmer-silhouette", { scale: 0.2, opacity: 0, duration: 1 })
+              .to("#final-slogan", { opacity: 1, duration: 1, scale: 1.1 });
+        });
+    </script>
+</body>
+</html>
